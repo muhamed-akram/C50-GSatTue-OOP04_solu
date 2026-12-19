@@ -104,6 +104,7 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
             Weight = newWeight + PacckingWeight;
         }
 
+        // print method is implemented from last assignment so i just changed from virtual to abstract
         public abstract void PrintShipment();
       
         #endregion

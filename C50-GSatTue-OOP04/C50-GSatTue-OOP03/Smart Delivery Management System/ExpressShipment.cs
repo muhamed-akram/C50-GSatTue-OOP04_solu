@@ -28,7 +28,7 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
         //allready done from previous task
         public override decimal EstimatedCost
         {
-            get => base.EstimatedCost + ExtraFees;
+            get => DeliveryFee + (Weight * 5) + ExtraFees;
         }
         public override void PrintShipment()
         {
