@@ -8,8 +8,4 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\..\C50-GSatTue-OOP03_sol\C50-GSatTue-OOP03\C50-GSatTue-OOP03.csproj" />
-  </ItemGroup>
-
 </Project>
