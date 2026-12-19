@@ -7,7 +7,7 @@ using System.Text;
 namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
 
 {
-    public abstract class Shipment : ITrackable
+    public abstract class Shipment : ITrackable,IInsurable
     {
         #region Fields
         private string trackingCode = default!;
@@ -122,6 +122,10 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
 
             return $"Shipment {TrackingCode} is {Status}.";
         }
+
+        //is this right to make shipment implement interface only? or do you want each class implement?
+        //and i made the method here abstarct to force sub classes to imolement thier formula? this right?
+        public abstract decimal CalculateInsurance();
 
         #endregion
 

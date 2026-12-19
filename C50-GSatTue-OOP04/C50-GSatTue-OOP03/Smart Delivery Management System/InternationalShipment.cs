@@ -57,5 +57,7 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
         {
             Console.WriteLine($"Customs report for {TrackingCode}: {DestinationCountry}, fee {CustomFess} EGP");
         }
+
+        public override decimal CalculateInsurance() => EstimatedCost * .12m;
     }
 }

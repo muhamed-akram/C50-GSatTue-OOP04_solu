@@ -24,5 +24,6 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
             Console.WriteLine($"Delivery Fee   : {DeliveryFee}");
             Console.WriteLine($"EstimatedCost : {this.EstimatedCost}");
         }
+        public override decimal CalculateInsurance() => EstimatedCost * .05m;        
     }
 }
