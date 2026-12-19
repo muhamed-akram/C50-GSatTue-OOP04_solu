@@ -1,4 +1,5 @@
-﻿using System;
+﻿using C50_GSatTue_OOP03.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -113,5 +114,19 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
                 Console.WriteLine("No shipments in this center.");
         }
         #endregion
+
+        public void PrintTrackingStatuses()
+        {
+            foreach(ITrackable trackable in shipments)
+            Console.WriteLine(trackable.GetTrackingStatus());
+            
+        }
+
+        public void printInsurance()
+        {
+            foreach(IInsurable insurable in shipments)
+                Console.WriteLine(insurable.CalculateInsurance());
+        }
+
     }
 }
