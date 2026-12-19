@@ -1,11 +1,13 @@
-﻿using System;
+﻿using C50_GSatTue_OOP03.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Text;
+
 
 namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
 
 {
-    public abstract class Shipment
+    public abstract class Shipment : ITrackable
     {
         #region Fields
         private string trackingCode = default!;
@@ -41,7 +43,7 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
         public string TrackingCode
         {
             get => trackingCode;
-         
+
         }
 
         public string Description
@@ -77,7 +79,7 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
 
         }
 
-        public abstract decimal EstimatedCost 
+        public abstract decimal EstimatedCost
         {
             get;
         }
@@ -93,21 +95,36 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
 
         public void weight_update(decimal newWeight)
         {
-            if(newWeight  > 0)
-            Weight = newWeight;
+            if (newWeight > 0)
+                Weight = newWeight;
 
         }
 
         public void weight_update(decimal newWeight, decimal PacckingWeight)
         {
-            if(newWeight > 0 ||  PacckingWeight > 0)
-            Weight = newWeight + PacckingWeight;
+            if (newWeight > 0 || PacckingWeight > 0)
+                Weight = newWeight + PacckingWeight;
         }
 
         // print method is implemented from last assignment so i just changed from virtual to abstract
         public abstract void PrintShipment();
-      
+
+        public string Status
+        {
+            set;
+            get;
+        } = "Ready";
+        //i think here other sub classes will inherit this behaviour and we don't need to make every class implement his own behaviour
+        public string GetTrackingStatus()
+        {
+            if (Status == "Delivered")
+                return $"Shipment {TrackingCode} has been Delivered.";
+
+            return $"Shipment {TrackingCode} is {Status}.";
+        }
+
         #endregion
 
     }
 }
+

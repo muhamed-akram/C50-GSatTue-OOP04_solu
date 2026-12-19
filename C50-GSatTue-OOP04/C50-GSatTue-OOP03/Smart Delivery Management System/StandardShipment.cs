@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using C50_GSatTue_OOP03.Interfaces;
 
 namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
 {
-    public class StandardShipment : Shipment
+    public class StandardShipment : Shipment 
     {
         public StandardShipment(string trackingcode, string description, decimal weight,
                                   decimal deliveryFee, DeliveryAddress destination)
