@@ -5,7 +5,7 @@ using System.Text;
 namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
 
 {
-    public class Shipment
+    public abstract class Shipment
     {
         #region Fields
         private string trackingCode = default!;
@@ -77,9 +77,9 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
 
         }
 
-        public virtual decimal EstimatedCost 
+        public abstract decimal EstimatedCost 
         {
-            get { return DeliveryFee + (Weight * 5); }
+            get;
         }
 
         #endregion
@@ -104,15 +104,8 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
             Weight = newWeight + PacckingWeight;
         }
 
-        public virtual void PrintShipment()
-        {
-            Console.WriteLine($"Tracking Code  : {TrackingCode}");
-            Console.WriteLine($"Description    : {Description}");
-            Console.WriteLine($"Weight         : {Weight}");
-            Console.WriteLine($"Delivery Fee   : {DeliveryFee}");
-            Console.WriteLine($"Destination    : {Destination.GetFullAddress()}");
-            Console.WriteLine($"Estimated Cost : {EstimatedCost}");
-        }
+        public abstract void PrintShipment();
+      
         #endregion
 
     }
