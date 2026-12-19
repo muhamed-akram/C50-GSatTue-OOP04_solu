@@ -1,4 +1,7 @@
 ﻿
+using C50_GSatTue_OOP03;
+using C50_GSatTue_OOP03.Interfaces;
+using C50_GSatTue_OOP03.Smart_Delivery_Management_System;
 using System.Diagnostics.Contracts;
 
 namespace C50_GSatTue_OOP04
@@ -42,9 +45,37 @@ namespace C50_GSatTue_OOP04
     #endregion
     internal class Program
     {
+        //i had a proplem with the folders structure with my project so i couldn't run the project
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            //a,b,c
+            StandardShipment s1 = new StandardShipment("SH001","MACBOOK",10.05m,25m,"Cairo","Nasr street",23);
+            ExpressShipment s2 = new ExpressShipment("SH002", "Iphone", 20, 14, "Alex", "Khalid street", 10,12);
+            InternationalShipment s3 = new InternationalShipment("SH003", "Samsung", 19.2m, 25, "London", "Free will", 17, "England", 277);
+            //d,
+            DeliveryCenter delivery = new DeliveryCenter("Main streem");
+            delivery.AddShipment(s1);
+            delivery.AddShipment(s2);
+            delivery.AddShipment(s3);
+
+            //e
+            for (int i = 0; i < 3; i++)
+            {
+                delivery.PrintAllShipments();
+            }
+            //f
+            delivery.PrintTrackingStatuses();
+            //g
+            delivery.printInsurance();
+            //h
+            ITrackable[] trackables = { s1, s2, s3 };
+            foreach (ITrackable t in trackables)
+                Console.WriteLine(t.GetTrackingStatus());
+            //i
+            DeliveryReport report = new DeliveryReport();
+            IInsurable[] insurables = { s1, s2, s3 };
+            foreach (IInsurable i in insurables)
+                report.PrintInsurance(i);
         }
     }
 }

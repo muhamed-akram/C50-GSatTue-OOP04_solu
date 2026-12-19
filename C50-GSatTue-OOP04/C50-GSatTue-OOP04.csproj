@@ -9,6 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="C50-GSatTue-OOP03\**" />
+    <EmbeddedResource Remove="C50-GSatTue-OOP03\**" />
+    <None Remove="C50-GSatTue-OOP03\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="C50-GSatTue-OOP03\C50-GSatTue-OOP03.csproj" />
   </ItemGroup>
 

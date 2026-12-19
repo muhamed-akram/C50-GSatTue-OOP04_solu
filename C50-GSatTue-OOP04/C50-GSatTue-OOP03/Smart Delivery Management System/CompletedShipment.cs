@@ -7,8 +7,8 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
     public sealed class CompletedShipment : Shipment
     {
         public CompletedShipment(string trackingCode, string description, decimal weight,
-                             decimal deliveryFee, DeliveryAddress destination)
-        : base(trackingCode, description, weight, deliveryFee, destination)
+                             decimal deliveryFee, string city, string street, int buildingNumber)
+        : base(trackingCode, description, weight, deliveryFee,  city,  street,  buildingNumber)
         {
 
         }
@@ -25,5 +25,11 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
             Console.WriteLine($"Estimated Cost : {EstimatedCost}");
 
         }
+
+        public override decimal CalculateInsurance()
+        {
+            return 0;
+        }
+        public override decimal EstimatedCost => 0;
     }
 }

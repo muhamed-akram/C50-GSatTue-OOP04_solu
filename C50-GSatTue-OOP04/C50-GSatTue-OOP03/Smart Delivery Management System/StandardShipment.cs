@@ -8,8 +8,8 @@ namespace C50_GSatTue_OOP03.Smart_Delivery_Management_System
     public class StandardShipment : Shipment 
     {
         public StandardShipment(string trackingcode, string description, decimal weight,
-                                  decimal deliveryFee, DeliveryAddress destination)
-                                : base(trackingcode, description, weight, deliveryFee, destination)
+                                  decimal deliveryFee, string city, string street, int buildingNumber)
+                                : base(trackingcode, description, weight, deliveryFee, city, street, buildingNumber)
         {
 
         }

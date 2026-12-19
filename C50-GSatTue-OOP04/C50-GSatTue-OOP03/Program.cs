@@ -33,72 +33,7 @@ namespace C50_GSatTue_OOP03
         #endregion
         static void Main(string[] args)
         {
-            const string line = "==========================================";
-
-            // a, b, c
-            Driver driver = new Driver(1, "Ahmed Mohamed", "01000000000");
-            DeliveryCenter center = new DeliveryCenter("Cairo Center");
-            center.Driver = driver;
-
-            DeliveryAddress address = new DeliveryAddress("Cairo", "Tahrir St", 10);
-
-            // d, e, f
-            StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80, address);
-            ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, address, 30);
-            InternationalShipment international = new InternationalShipment("SH003", "Television", 8, 120, address, "Germany", 100);
-
-            // g
-            center.AddShipment(standard);
-            center.AddShipment(express);
-            center.AddShipment(international);
-
-            // h
-            Console.WriteLine(line);
-            Console.WriteLine("Delivery Center");
-            Console.WriteLine(line);
-            Console.WriteLine($"Driver : {center.Driver.FullName}");
-            Console.WriteLine("------------------------------------------");
-            center.PrintAllShipments();
-
-            // i
-            Console.WriteLine(line);
-            Console.WriteLine("Printing Using DeliveryHelper...");
-            DeliveryHelper.PrintShipmentDetails(standard);
-            Console.WriteLine("Standard Shipment Printed Successfully.");
-            DeliveryHelper.PrintShipmentDetails(express);
-            Console.WriteLine("Express Shipment Printed Successfully.");
-            DeliveryHelper.PrintShipmentDetails(international);
-            Console.WriteLine("International Shipment Printed Successfully.");
-
-            // j
-            Console.WriteLine(line);
-            Console.WriteLine("Updating Weight...");
-            Console.WriteLine($"Original Weight : {standard.Weight} KG");
-            standard.weight_update(5);
-            Console.WriteLine($"Updated Weight : {standard.Weight} KG");
-            standard.weight_update(5, 0.5m);
-            Console.WriteLine($"Updated Weight After Packing : {standard.Weight} KG");
-
-            // k
-            Console.WriteLine(line);
-            Console.WriteLine("Printing Using Shipment[]...");
-            Shipment[] shipments = { standard, express, international };
-            foreach (Shipment shipment in shipments)
-            {
-                shipment.PrintShipment();
-                Console.WriteLine("------------------------------------------");
-            }
-
-            // l
-            // Sealed class: no class can inherit from CompletedShipment.
-            CompletedShipment completed = new CompletedShipment("SH004", "Books", 4, 50, address);
-            completed.PrintShipment();
-
-            // Sealed method: GenerateCustomsReport can't be overridden after PriorityInternationalShipment.
-            PriorityInternationalShipment priority = new PriorityInternationalShipment("SH005", "Camera", 1, 150, address, "France", 90);
-            priority.GenerateCustomsReport();
-
-            Console.WriteLine(line);
+            Console.WriteLine();
         }
     }
 }
