@@ -4,7 +4,7 @@ using System.Text;
 
 namespace C50_GSatTue_OOP03.Interfaces
 {
-    internal interface IInsurable
+    public interface IInsurable
     {
         decimal CalculateInsurance();
     }
